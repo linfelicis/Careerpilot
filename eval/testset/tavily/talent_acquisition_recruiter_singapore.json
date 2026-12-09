@@ -1,0 +1,32 @@
+{
+  "query": "talent acquisition recruiter Singapore",
+  "category": "other",
+  "fetched_at": "2026-12-08T03:37:18",
+  "search_results": [
+    {
+      "url": "https://www.mycareersfuture.gov.sg/job/talent-recruiter-talentswork-c5bac1e8a1e54d18fee6f347d7f68942",
+      "title": "Talent Recruiter Human Resources Jobs Singapore",
+      "content": "Key Responsibilities. Manage the full recruitment cycle, from understanding clients' hiring requirements to successful candidate placement.",
+      "score": 0.6463486,
+      "raw_content": null,
+      "id": "a31e5e-02"
+    }
+  ],
+  "extracted": [],
+  "parsed_jobs": [
+    {
+      "title": "Talent Recruiter",
+      "company": "TalentsWork",
+      "location": "Singapore",
+      "currency": "SGD",
+      "salary": 0,
+      "sponsor": false,
+      "degree": "Any",
+      "years": 0,
+      "skills": "recruitment,client management,candidate sourcing,interviewing,full recruitment cycle",
+      "description": "Manage the full recruitment cycle including understanding clients' hiring requirements and successful candidate placement. The role requires strong client management and candidate sourcing skills. Experience in interviewing and end-to-end recruitment processes is essential.",
+      "url": "https://www.mycareersfuture.gov.sg/job/talent-recruiter-talentswork-c5bac1e8a1e54d18fee6f347d7f68942",
+      "category": "other"
+    }
+  ]
+}

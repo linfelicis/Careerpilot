@@ -1,0 +1,32 @@
+{
+  "query": "data engineer ETL Spark Singapore",
+  "category": "tech",
+  "fetched_at": "2026-12-08T03:31:00",
+  "search_results": [
+    {
+      "url": "https://www.mycareersfuture.gov.sg/job/information-technology/data-engineer-thakral-one-57430c57c26cf8c932a17bd726aae296",
+      "title": "Data Engineer (Spark) Information Technology Jobs Singapore",
+      "content": "Good knowledge of Python, SQL and Spark SQL. Understanding of ETL processes and data transformations. Exposure to Hadoop, Hive or Kafka is an advantage.",
+      "score": 0.7300975,
+      "raw_content": null,
+      "id": "48ce17-00"
+    }
+  ],
+  "extracted": [],
+  "parsed_jobs": [
+    {
+      "title": "Data Engineer",
+      "company": "Thakral One",
+      "location": "Singapore",
+      "currency": "SGD",
+      "salary": 0,
+      "sponsor": false,
+      "degree": "Any",
+      "years": 0,
+      "skills": "Python, SQL, Spark SQL, ETL, Data Transformations, Hadoop, Hive, Kafka",
+      "description": "The Data Engineer role requires good knowledge of Python, SQL, and Spark SQL, with an understanding of ETL processes and data transformations. Exposure to Hadoop, Hive, or Kafka is advantageous. The position focuses on managing and optimizing data workflows and pipelines.",
+      "url": "https://www.mycareersfuture.gov.sg/job/information-technology/data-engineer-thakral-one-57430c57c26cf8c932a17bd726aae296",
+      "category": "tech"
+    }
+  ]
+}

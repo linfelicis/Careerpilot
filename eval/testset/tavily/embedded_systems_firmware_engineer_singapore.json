@@ -1,0 +1,54 @@
+{
+  "query": "embedded systems firmware engineer Singapore",
+  "category": "tech",
+  "fetched_at": "2026-12-08T04:41:45",
+  "search_results": [
+    {
+      "url": "https://www.mycareersfuture.gov.sg/job/senior-firmware-engineer-volex-f1fb2565ebed0c06304efa2d5ac1b987",
+      "title": "Senior Firmware Engineer Engineering Jobs Singapore",
+      "content": "Senior Firmware Engineer ; Design embedded software architecture. Develop charging control algorithms. Implement protection and fault handling.",
+      "score": 0.7276853,
+      "raw_content": null,
+      "id": "4d028e-00"
+    },
+    {
+      "url": "https://www.mycareersfuture.gov.sg/job/engineering/senior-system-firmware-engineer-xp-power-cc65cba2c0e3c764e7c96b3c4c7cad31",
+      "title": "Senior/System Firmware Engineer Engineering Jobs Singapore",
+      "content": "Flexi-Hours $6,000to 10 applicationsPosted. Architecting, developing, integrating, and delivering embedded and PC software … 5-7 years of",
+      "score": 0.7088176,
+      "raw_content": null,
+      "id": "d8bd8c-01"
+    }
+  ],
+  "extracted": [],
+  "parsed_jobs": [
+    {
+      "title": "Senior Firmware Engineer",
+      "company": "Volex",
+      "location": "Singapore",
+      "currency": "SGD",
+      "salary": 0,
+      "sponsor": false,
+      "degree": "Any",
+      "years": 0,
+      "skills": "embedded software, firmware development, charging control algorithms, protection mechanisms, fault handling",
+      "description": "Design embedded software architecture and develop charging control algorithms. Implement protection and fault handling mechanisms to ensure system reliability.",
+      "url": "https://www.mycareersfuture.gov.sg/job/senior-firmware-engineer-volex-f1fb2565ebed0c06304efa2d5ac1b987",
+      "category": "tech"
+    },
+    {
+      "title": "Senior System Firmware Engineer",
+      "company": "XP Power",
+      "location": "Singapore",
+      "currency": "SGD",
+      "salary": 8000,
+      "sponsor": false,
+      "degree": "Bachelor’s",
+      "years": 5,
+      "skills": "embedded software, firmware development, PC software, system integration, software architecture",
+      "description": "The Senior System Firmware Engineer will architect, develop, integrate, and deliver embedded and PC software solutions. Candidates should have 5-7 years of relevant experience and a Bachelor's degree. The role requires strong skills in embedded and firmware development as well as system integration.",
+      "url": "https://www.mycareersfuture.gov.sg/job/engineering/senior-system-firmware-engineer-xp-power-cc65cba2c0e3c764e7c96b3c4c7cad31",
+      "category": "tech"
+    }
+  ]
+}

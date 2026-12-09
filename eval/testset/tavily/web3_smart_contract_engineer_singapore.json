@@ -1,0 +1,186 @@
+{
+  "query": "web3 smart contract engineer Singapore",
+  "category": "tech",
+  "fetched_at": "2026-12-08T03:43:16",
+  "search_results": [
+    {
+      "url": "https://www.mycareersfuture.gov.sg/job/sr-solutions-engineer-%E2%80%93-contract-arany-technologies-134279c4feb8bacf8052c21b880ed86a",
+      "title": "Sr. Solutions Engineer(JAVA / Python, AWS) – Contract",
+      "content": "Sr. Solutions Engineer(JAVA/Python, AWS) – Contract Information Technology Jobs Singapore. Executive 3 years exp Information Technology $6,000",
+      "score": 0.23792988,
+      "raw_content": null,
+      "id": "5957bc-02"
+    },
+    {
+      "url": "https://www.mycareersfuture.gov.sg/job/software-engineer-fly-wing-technologies-320d299d9eecc2d110b0e9d911097bbe",
+      "title": "Software Engineer Engineering Jobs Singapore - MyCareersFuture",
+      "content": "$6,000to$10,000 Monthly. Bachelors degree or above preferred in Computer Science, Cryptography, or Network/Cyber Security. Fresh graduate or up",
+      "score": 0.19253936,
+      "raw_content": null,
+      "id": "61dd74-03"
+    },
+    {
+      "url": "https://www.mycareersfuture.gov.sg/job/software-engineer-quori-3deef99e60748e3e27eb1faa4f4c69f2",
+      "title": "Software Engineer (Python / Backend) - MyCareersFuture",
+      "content": "We're looking for a Software Engineer (Python / Backend) to join our Singapore team and help develop the technology behind our platform.",
+      "score": 0.15469499,
+      "raw_content": null,
+      "id": "458f9f-04"
+    },
+    {
+      "url": "https://www.mycareersfuture.gov.sg/job/software-engineer-kenetics-innovations-c077e854bf4d23d9da2b161d5672200d",
+      "title": "Software Engineer Engineering Jobs Singapore - MyCareersFuture",
+      "content": "Perform testing, debugging and performanceoptimization, and support system integration, user acceptance testing and applicationdeployment. ·",
+      "score": 0.12885363,
+      "raw_content": null,
+      "id": "15c042-06"
+    },
+    {
+      "url": "https://www.mycareersfuture.gov.sg/job/information-technology/software-engineer-akkodis-singapore-c13d57174daba59635ca89d6f2cb8d94?source=MCF&event=Search",
+      "title": "Software Engineer Information Technology Jobs Singapore",
+      "content": "Design, develop, test, and maintain secure, scalable web applications for critical transportation and immigration systems using Angular and",
+      "score": 0.0570714,
+      "raw_content": null,
+      "id": "6ef706-10"
+    },
+    {
+      "url": "https://www.mycareersfuture.gov.sg/job/senior-network-engineercontract-arany-technologies-af7207dff114e8af2869f9557af1d57e",
+      "title": "Senior Network Engineer_Contract - MyCareersFuture",
+      "content": "We are looking for a Senior Network Engineer to design, implement, and support secure, high-availability network solutions for complex Air",
+      "score": 0.040162582,
+      "raw_content": null,
+      "id": "7d429b-11"
+    },
+    {
+      "url": "https://www.mycareersfuture.gov.sg/job/engineering/ict-engineer-mirador-building-contractor-5f2033d1e7cf3f095b8f8daab94bd0eb?source=MCF&event=Search",
+      "title": "MyCareersFuture Singapore",
+      "content": "The smarter way for Singaporeans to find jobs. Match jobs to your skills, explore new careers, and access job opportunities with government support.",
+      "score": 0.028925717,
+      "raw_content": null,
+      "id": "46467c-15"
+    },
+    {
+      "url": "https://www.mycareersfuture.gov.sg/job/data-backend-engineer-contract-nexbridge-recruitment-c8ca1f6398138c1d7b77b22b0d4c3737",
+      "title": "Data Backend Engineer ( Build Real-Time Data Pipelines for ...",
+      "content": "Backend Engineer ( Build Real-Time Data Pipelines for Robotics & Smart Surveillance ) $6,000to$8,000. Design and build streaming and batch data",
+      "score": 0.012722708,
+      "raw_content": null,
+      "id": "c46710-19"
+    }
+  ],
+  "extracted": [],
+  "parsed_jobs": [
+    {
+      "title": "Sr. Solutions Engineer",
+      "company": "Arany Technologies",
+      "location": "Singapore",
+      "currency": "SGD",
+      "salary": 6000,
+      "sponsor": false,
+      "degree": "Any",
+      "years": 3,
+      "skills": "Java, Python, AWS",
+      "description": "Seeking a Senior Solutions Engineer with at least 3 years of experience in Java, Python, and AWS. This is a contract role based in Singapore. The candidate should have strong technical skills to deliver IT solutions effectively.",
+      "url": "https://www.mycareersfuture.gov.sg/job/sr-solutions-engineer-%E2%80%93-contract-arany-technologies-134279c4feb8bacf8052c21b880ed86a",
+      "category": "tech"
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Fly Wing Technologies",
+      "location": "Singapore",
+      "currency": "SGD",
+      "salary": 6000,
+      "sponsor": false,
+      "degree": "Bachelor’s",
+      "years": 0,
+      "skills": "Computer Science,Cryptography,Network Security,Cyber Security",
+      "description": "Seeking a Software Engineer with a Bachelor's degree or above in Computer Science, Cryptography, or Network/Cyber Security. Suitable for fresh graduates or those with experience. The role involves developing secure software solutions in the cybersecurity domain.",
+      "url": "https://www.mycareersfuture.gov.sg/job/software-engineer-fly-wing-technologies-320d299d9eecc2d110b0e9d911097bbe",
+      "category": "tech"
+    },
+    {
+      "title": "Software Engineer (Python / Backend)",
+      "company": "Quori",
+      "location": "Singapore",
+      "currency": "SGD",
+      "salary": 0,
+      "sponsor": false,
+      "degree": "Any",
+      "years": 0,
+      "skills": "Python, Backend Development",
+      "description": "Join Quori's Singapore team as a Software Engineer specializing in Python and backend development. The role involves developing the technology behind the company's platform. Specific experience and degree requirements are not stated.",
+      "url": "https://www.mycareersfuture.gov.sg/job/software-engineer-quori-3deef99e60748e3e27eb1faa4f4c69f2",
+      "category": "tech"
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Kenetics Innovations",
+      "location": "Singapore",
+      "currency": "SGD",
+      "salary": 0,
+      "sponsor": false,
+      "degree": "Any",
+      "years": 0,
+      "skills": "testing, debugging, performance optimization, system integration, user acceptance testing, application deployment",
+      "description": "The Software Engineer will perform testing, debugging, and performance optimization. The role involves supporting system integration, user acceptance testing, and application deployment. Candidates should be proficient in these areas to ensure software quality and reliability.",
+      "url": "https://www.mycareersfuture.gov.sg/job/software-engineer-kenetics-innovations-c077e854bf4d23d9da2b161d5672200d",
+      "category": "tech"
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Akkodis Singapore",
+      "location": "Singapore",
+      "currency": "SGD",
+      "salary": 0,
+      "sponsor": false,
+      "degree": "Any",
+      "years": 0,
+      "skills": "Angular, web application development, software testing, secure coding, scalable systems",
+      "description": "Design, develop, test, and maintain secure, scalable web applications for critical transportation and immigration systems. The role requires proficiency in Angular and a focus on security and scalability. Candidates should be able to work on complex systems supporting essential public services.",
+      "url": "https://www.mycareersfuture.gov.sg/job/information-technology/software-engineer-akkodis-singapore-c13d57174daba59635ca89d6f2cb8d94?source=MCF&event=Search",
+      "category": "tech"
+    },
+    {
+      "title": "Senior Network Engineer",
+      "company": "Arany Technologies",
+      "location": "Singapore",
+      "currency": "SGD",
+      "salary": 0,
+      "sponsor": false,
+      "degree": "Any",
+      "years": 0,
+      "skills": "network design, network implementation, network support, secure networks, high-availability networks",
+      "description": "The Senior Network Engineer will design, implement, and support secure, high-availability network solutions for complex environments. The role requires expertise in network technologies and the ability to manage and troubleshoot network infrastructure. Candidates should have strong technical skills and experience in delivering reliable network services.",
+      "url": "https://www.mycareersfuture.gov.sg/job/senior-network-engineercontract-arany-technologies-af7207dff114e8af2869f9557af1d57e",
+      "category": "tech"
+    },
+    {
+      "title": "ICT Engineer",
+      "company": "Mirador Building Contractor",
+      "location": "Singapore",
+      "currency": "SGD",
+      "salary": 0,
+      "sponsor": false,
+      "degree": "Any",
+      "years": 0,
+      "skills": "",
+      "description": "No detailed job description or requirements were provided in the posting.",
+      "url": "https://www.mycareersfuture.gov.sg/job/engineering/ict-engineer-mirador-building-contractor-5f2033d1e7cf3f095b8f8daab94bd0eb?source=MCF&event=Search",
+      "category": "tech"
+    },
+    {
+      "title": "Backend Engineer",
+      "company": "Nexbridge Recruitment",
+      "location": "Singapore",
+      "currency": "SGD",
+      "salary": 7000,
+      "sponsor": false,
+      "degree": "Any",
+      "years": 0,
+      "skills": "real-time data pipelines, backend development, streaming data, batch data, robotics, smart surveillance",
+      "description": "Design and build streaming and batch data pipelines for robotics and smart surveillance applications. The role requires experience in backend engineering focused on real-time data processing. Candidates should be proficient in handling large-scale data systems and developing efficient data workflows.",
+      "url": "https://www.mycareersfuture.gov.sg/job/data-backend-engineer-contract-nexbridge-recruitment-c8ca1f6398138c1d7b77b22b0d4c3737",
+      "category": "tech"
+    }
+  ]
+}
