@@ -12,6 +12,16 @@ BOARD_STYLE = """
 .sortable-container{background:#fff;border:1px solid #e1e7f0;border-radius:12px;padding:8px;min-height:110px}
 .sortable-container-header{font-size:.78rem;color:#586b86;letter-spacing:.04em;text-transform:uppercase}
 .sortable-item{background:#f5f7f9;border:1px solid #e1e7f0;border-radius:8px;padding:8px 10px;font-size:.85rem}
+.sortable-item, .sortable-item:hover {
+    background-color: #334155 !important;   /* 深蓝灰底色，清晰突出 */
+    color: #ffffff !important;              /* 纯白文字 */
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 500;
+}
+.sortable-item:hover {
+    background-color: #1e293b !important;   /* 鼠标移上去时再加深一点 */
+}
 """
 
 

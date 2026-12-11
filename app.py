@@ -23,7 +23,8 @@ from resume_verify import (
 )
 from services import (
     DEGREES, DEMO_PROFILE, LEGACY_DEGREES, STATUSES, cv_document, due_state,
-    keyword_rank, match_job, records, save_record, search_jobs, source_url, tokens,
+    extract_profile_fields, keyword_rank, match_job, records, save_record,
+    search_jobs, source_url, tokens,
 )
 from telemetry import log_event
 from ui_extensions import (
@@ -127,6 +128,52 @@ background:#e9e8ff;color:#4436cd;font-weight:800}
 </style>
 """, unsafe_allow_html=True)
 
+components.html("""
+<script>
+(function () {
+  const win = window.parent;
+  const doc = win.document;
+  if (!doc.body) return;
+  if (win.__cpBackToTop) { win.__cpBackToTop.refresh(); return; }
+  const btn = doc.createElement("button");
+  btn.id = "cp-back-to-top";
+  btn.type = "button";
+  btn.setAttribute("aria-label", "Back to top");
+  btn.textContent = "↑";
+  btn.style.cssText = "position:fixed;right:1.5rem;bottom:1.5rem;z-index:1000000;"
+    + "width:2.8rem;height:2.8rem;border-radius:50%;border:1px solid #e1e7f0;"
+    + "background:#fff;color:#5142e8;font-size:1.2rem;font-weight:700;line-height:1;"
+    + "align-items:center;justify-content:center;cursor:pointer;display:none;"
+    + "box-shadow:0 8px 20px rgba(17,26,48,.18);transition:transform .15s ease;";
+  btn.addEventListener("mouseenter", function () { btn.style.transform = "translateY(-2px)"; });
+  btn.addEventListener("mouseleave", function () { btn.style.transform = ""; });
+  function scroller() {
+    return doc.querySelector('main[data-testid="stMain"]')
+      || doc.querySelector('[data-testid="stMain"]')
+      || doc.querySelector('[data-testid="stAppViewContainer"]');
+  }
+  function scrollTop() {
+    const el = scroller();
+    if (el && el.scrollTop) return el.scrollTop;
+    return win.scrollY || doc.documentElement.scrollTop || doc.body.scrollTop || 0;
+  }
+  function refresh() {
+    btn.style.display = scrollTop() > 240 ? "flex" : "none";
+  }
+  btn.addEventListener("click", function () {
+    const el = scroller();
+    if (el) el.scrollTo({ top: 0, behavior: "smooth" });
+    win.scrollTo({ top: 0, behavior: "smooth" });
+    refresh();
+  });
+  doc.addEventListener("scroll", refresh, true);
+  doc.body.appendChild(btn);
+  refresh();
+  win.__cpBackToTop = { refresh: refresh };
+})();
+</script>
+""", height=0)
+
 PAGES = ("Application Tracker", "Job Discovery", "Job Matching", "CV Tailoring", "Interview Preparation")
 NAV_ICONS = ("dashboard", "search", "auto_awesome", "description", "forum")
 today = date.today()
@@ -158,6 +205,21 @@ state.setdefault("selected", "")
 
 def job_label(job):
     return f"{job['title']} · {job['company']}"
+
+
+def query_relevance(job, query):
+    words = [word for word in re.split(r"[\s,，]+", (query or "").casefold()) if word]
+    if not words:
+        return 0
+    title = job["title"].casefold()
+    skills = job["skills"].casefold()
+    text = f"{job['company']} {job['description']}".casefold()
+    score = sum(6 * (word in title) + 3 * (word in skills) + (word in text) for word in words)
+    if all(word in title for word in words):
+        score += 5
+    if " ".join(words) in title:
+        score += 5
+    return score
 
 
 def choose_job():
@@ -223,10 +285,22 @@ def edit_profile():
                     state.edit_resume = resume
                     state.parsed_resume_snapshot = resume
                     reload_entries(resume)
+
+                    # 自动提取并刷新下方表单字段
+                    extracted = extract_profile_fields(resume)
+                    if "name" in extracted:
+                        state.edit_name = extracted["name"]
+                    if "education" in extracted and extracted["education"] in DEGREES:
+                        state.edit_degree = extracted["education"]
+                    if "years_of_experience" in extracted:
+                        state.edit_years = extracted["years_of_experience"]
+                    if "skills" in extracted:
+                        state.edit_skills = extracted["skills"]
                 else:
                     st.warning("No text found. For a scanned PDF, extract the text with OCR and paste it below.")
             except Exception:
                 st.error("Could not read this file. Check the format, or paste the resume text below.")
+        
         st.divider()
         for field, value in state.profile.items():
             state.setdefault(f"edit_{field}", value)
@@ -327,7 +401,7 @@ def discovery():
         import_job_panel(job_label)
         with st.container(key="jobs_panel"):
             st.subheader("Recommended Jobs")
-            st.caption("Ranked by qualifications, skills, and preferences.")
+            st.caption("Ranked by search relevance, qualifications, and preferences.")
             query = st.text_input("Search jobs, companies, or skills")
             t0 = time.perf_counter()
             if refresh or state.get("last_job_query") != query:
@@ -335,15 +409,17 @@ def discovery():
                 by_label = {job_label(job): job for job in [*state.jobs, *state.discovery_results]}
                 state.jobs = list(by_label.values())
                 state.last_job_query = query
+                state.discovery_page = 1
                 log_event("jobs_ranked", {
                     "query": query,
                     "job_count": len(state.discovery_results),
                     "latency_ms": round((time.perf_counter() - t0) * 1000),
                 })
-            available = state.discovery_results
+            available = list({job_label(job): job for job in state.discovery_results}.values())
             st.caption(f"{len(load_jobs())} imported listing(s) in your job library.")
             ranked = [(match_job(job, profile), job) for job in available]
             ranked.sort(key=lambda row: (
+                -query_relevance(row[1], query),
                 bool(row[0]["qualifications"]),
                 -row[0]["score"],
                 -sum(1 for term in [*tokens(profile["interests"]), profile["target"].casefold()]
@@ -351,8 +427,29 @@ def discovery():
             ))
             if not ranked:
                 st.info("No jobs match your search.")
-            for result, job in ranked:
-                job_card(job, result)
+            else:
+                page_size = 8
+                total_pages = max(1, -(-len(ranked) // page_size))
+                page = min(max(1, state.get("discovery_page", 1)), total_pages)
+                start = (page - 1) * page_size
+                end = min(start + page_size, len(ranked))
+                label = f" for “{query.strip()}”" if query.strip() else ""
+                st.caption(f"Showing {start + 1}–{end} of {len(ranked)} result(s){label}.")
+                for result, job in ranked[start:end]:
+                    job_card(job, result)
+                if total_pages > 1:
+                    prev_col, info_col, next_col = st.columns([1, 2, 1], vertical_alignment="center")
+                    if prev_col.button("Previous", key="discovery_prev", disabled=page == 1,
+                                       use_container_width=True):
+                        state.discovery_page = page - 1
+                        st.rerun()
+                    info_col.markdown(
+                        f"<div style='text-align:center'>Page {page} of {total_pages}</div>",
+                        unsafe_allow_html=True)
+                    if next_col.button("Next", key="discovery_next", disabled=page == total_pages,
+                                       use_container_width=True):
+                        state.discovery_page = page + 1
+                        st.rerun()
 
 
 def workspace_header(title, description):

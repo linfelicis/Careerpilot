@@ -172,6 +172,12 @@ def search_jobs(profile, query):
     saved_real = load_saved_tavily_jobs()
     imported = load_jobs()
     jobs = [*saved_real, *imported] if (saved_real or imported) else list(SAMPLE_JOBS)
+    unique = {}
+    for job in jobs:
+        key = (re.sub(r"\s+", " ", job["title"]).strip().casefold(),
+               re.sub(r"\s+", " ", job["company"]).strip().casefold())
+        unique.setdefault(key, job)
+    jobs = list(unique.values())
     return [job for job, _ in keyword_rank(jobs, q)] if q else jobs
 
 
@@ -333,4 +339,68 @@ def due_state(row, today=None):
         return "Overdue"
     return "Due today" if days == 0 else f"Due in {days} days"
 
+import re
+
+def extract_profile_fields(resume_text: str) -> dict:
+    """从简历纯文本中自动提取 Name、Education、Years of Experience 和 Skills。"""
+    text = (resume_text or "").strip()
+    if not text:
+        return {}
+
+    result = {}
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+
+    # 1. 提取 Name：通常在简历前 5 行，排除邮箱、电话、网址和常见标题
+    skip_words = ("resume", "curriculum vitae", "cv", "profile", "summary", "contact", "email", "phone", "linkedin", "github")
+    for ln in lines[:5]:
+        low = ln.lower()
+        if "@" in ln or "http" in low or any(w in low for w in skip_words):
+            continue
+        if re.search(r"\d{4,}", ln):  # 跳过电话号码或年份行
+            continue
+        # 去掉竖线/分隔符后的附加信息，保留姓名部分
+        candidate = re.split(r"[|•·,]", ln)[0].strip()
+        if 2 <= len(candidate) <= 40 and len(candidate.split()) <= 4:
+            result["name"] = candidate
+            break
+
+    # 2. 提取 Education（按最高学历匹配）
+    low_text = text.lower()
+    if re.search(r"\b(ph\.?d|doctorate|doctoral)\b", low_text):
+        result["education"] = "PhD"
+    elif re.search(r"\b(master'?s|m\.?sc|m\.?s\.|mba|meng|m\.?a\.)\b", low_text):
+        result["education"] = "Master's"
+    elif re.search(r"\b(bachelor'?s|b\.?sc|b\.?s\.|b\.?eng|b\.?a\.|undergraduate)\b", low_text):
+        result["education"] = "Bachelor's"
+    elif re.search(r"\b(diploma|polytechnic)\b", low_text):
+        result["education"] = "Diploma"
+
+    # 3. 提取 Years of Experience（优先匹配 "X+ years"，其次按工作年份跨度估算）
+    m_exp = re.search(r"(\d+)\s*\+?\s*(?:years?|yrs?)\s+(?:of\s+)?(?:experience|exp)", low_text)
+    if m_exp:
+        result["years_of_experience"] = int(m_exp.group(1))
+    else:
+        # 粗略统计简历中出现的工作起止年份（排除太早的出生年份）
+        years = [int(y) for y in re.findall(r"\b(20[12]\d)\b", text)]
+        if len(years) >= 2:
+            span = max(years) - min(years)
+            result["years_of_experience"] = max(0, min(span, 15))
+
+    # 4. 提取 Skills（匹配常见技术/分析/通用技能词）
+    skill_vocab = [
+        "Python", "SQL", "R", "Java", "C++", "JavaScript", "TypeScript", "React", "Node.js",
+        "Excel", "Tableau", "Power BI", "Machine Learning", "Deep Learning", "NLP", "LLM",
+        "Generative AI", "PyTorch", "TensorFlow", "Scikit-learn", "Pandas", "NumPy",
+        "AWS", "GCP", "Azure", "Docker", "Kubernetes", "Git", "Spark", "Hadoop",
+        "User Research", "Market Research", "Product Management", "Data Analysis",
+        "A/B Testing", "Figma", "Agile", "Scrum", "Financial Modeling", "Bloomberg", "VBA",
+    ]
+    found_skills = [
+        s for s in skill_vocab
+        if re.search(rf"(?<!\w){re.escape(s)}(?!\w)", text, flags=re.IGNORECASE)
+    ]
+    if found_skills:
+        result["skills"] = ", ".join(found_skills)
+
+    return result
 
